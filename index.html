@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC 60-Day Study: Hệ thống học TOEIC Cá nhân hóa thông minh</title>
+  
+  <!-- PWA metadata -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%234f46e5'><rect width='100' height='100' rx='20'/><text x='50' y='65' font-size='45' font-family='sans-serif' fill='white' text-anchor='middle' font-weight='bold'>T</text></svg>">
+
+  <!-- Core layout CSS -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- App Wrapper Shell -->
+  <div class="app-container">
+    
+    <!-- Persistent Left Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="brand-section">
+        <div class="brand-icon">T</div>
+        <div class="brand-name">TOEIC 60D</div>
+      </div>
+      
+      <ul class="sidebar-nav">
+        <li>
+          <a href="#home" class="nav-link active">
+            <span>🏠</span> Trang chủ
+          </a>
+        </li>
+        <li>
+          <a href="#dashboard" class="nav-link">
+            <span>📊</span> Dashboard học tập
+          </a>
+        </li>
+        <li>
+          <a href="#schedule" class="nav-link">
+            <span>📅</span> Lộ trình 60 ngày
+          </a>
+        </li>
+        <li>
+          <a href="#review" class="nav-link">
+            <span>🧠</span> Ôn tập từ vựng
+          </a>
+        </li>
+        <li>
+          <a href="#vocab-list" class="nav-link">
+            <span>📖</span> Tra cứu từ vựng
+          </a>
+        </li>
+        <li>
+          <a href="#statistics" class="nav-link">
+            <span>📈</span> Báo cáo tiến độ
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="nav-link">
+            <span>⚙️</span> Cài đặt hệ thống
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary btn-small" id="theme-toggle-btn" aria-label="Toggle theme">
+          🌓 Đổi giao diện
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main View Section -->
+    <main class="main-wrapper">
+      
+      <!-- Top header bar containing gamification levels -->
+      <header class="top-header">
+        <button class="mobile-menu-trigger" onclick="document.getElementById('app-sidebar').classList.toggle('active')" aria-label="Open menu">
+          ☰
+        </button>
+        
+        <div class="header-metrics-group">
+          <!-- Level indicator -->
+          <div class="header-metric-badge">
+            <span>⭐</span> Cấp <span id="header-level-val">1</span>
+          </div>
+
+          <!-- XP progress bar -->
+          <div class="xp-header-card">
+            <span class="xp-icon-flash">⚡</span>
+            <div class="xp-progress-header-outer">
+              <div class="xp-progress-header-inner" id="header-xp-bar-progress" style="width: 0%"></div>
+            </div>
+            <span id="header-xp-text">0/100 XP</span>
+          </div>
+
+          <!-- Streak Badge -->
+          <div class="header-metric-badge" style="color: var(--accent-color);">
+            <span>🔥</span> <span id="header-streak-val">0</span> ngày
+          </div>
+        </div>
+      </header>
+
+      <!-- Router Content Viewport -->
+      <div class="app-content-container" id="app-content">
+        <!-- Rendered SPA pages inject here dynamically -->
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- Loading Animation screen -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loader-content-card">
+      <div class="spinner" style="margin: 0 auto 1.5rem auto;"></div>
+      <h3 class="loader-title" id="loader-title">Đang kết nối AI...</h3>
+      <p class="loader-desc" id="loader-desc">Hệ thống đang chuẩn bị nội dung học tập cá nhân hóa.</p>
+      <div class="loader-progress-container">
+        <div class="loader-progress-bar" id="loader-progress-bar"></div>
+      </div>
+      <span class="loader-percent" id="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- PWA Registration & Dynamic Script Loadings -->
+  <script src="./js/data/vocabulary.js"></script>
+  <script src="./js/storage/database.js"></script>
+  <script src="./js/api/dictionary.js"></script>
+  <script src="./js/ai/openrouter.js"></script>
+  <script src="./js/schedule/scheduler.js"></script>
+  <script src="./js/vocabulary/engine.js"></script>
+  <script src="./js/exercises/engine.js"></script>
+  <script src="./js/reading/engine.js"></script>
+  <script src="./js/review/engine.js"></script>
+  <script src="./js/ui/theme.js"></script>
+  <script src="./js/app.js"></script>
+
+  <script>
+    // Register PWA service worker for full offline loading support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('PWA Service Worker registered successfully:', reg.scope))
+          .catch((err) => console.warn('PWA Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+jspm_packages/
+web_modules/
+
+# Local backups & user state logs (might contain local API keys)
+*.json.bak
+backup*.json
+toeic_study_backup*.json
+
+# Logs & temp files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDEs & Editor configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Agent & system caches
+.agents/
+.gemini/
+brain/
+scratch/
